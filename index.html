@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shahid Catering & Crockery Rental Service - Premium crockery rental for weddings, events & parties in D.I. Khan">
+    <meta name="theme-color" content="#8B4513">
+    <title>Shahid Catering & Crockery Rental | D.I. Khan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .contact-header {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .phone-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #D4AF37 100%);
+            color: white;
+            padding: 80px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-urdu {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-english {
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .hero-subtext {
+            font-size: 1.1rem;
+            margin: 1.5rem 0 2rem 0;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: #FFD700;
+            color: #8B4513;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #FFC700;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #25D366;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== CROCKERY SECTION ===== */
+        .crockery-section {
+            padding: 80px 2rem;
+            background: #f9f7f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #8B4513;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .crockery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .crockery-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .crockery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .crockery-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .crockery-card h3 {
+            font-size: 1.3rem;
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .crockery-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-us-section {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #fff 0%, #f9f7f4 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #D4AF37;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            color: #8B4513;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .benefit-card p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            color: white;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-section .section-title {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+        }
+
+        .contact-item p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-item a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: white;
+        }
+
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-link:hover {
+            background: #1fc754;
+            transform: scale(1.05);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #5a3a27;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .contact-header {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 50px 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-urdu {
+                font-size: 1.6rem;
+            }
+
+            .hero-english {
+                font-size: 1.3rem;
+            }
+
+            .hero-subtext {
+                font-size: 0.95rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .crockery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .crockery-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .crockery-icon {
+                font-size: 2.5rem;
+            }
+
+            .benefits-grid {
+                gap: 1.5rem;
+            }
+
+            .benefit-card {
+                padding: 1.5rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero-urdu {
+                font-size: 1.2rem;
+            }
+
+            .hero-english {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .crockery-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .crockery-card:nth-child(1) { animation-delay: 0.1s; }
+        .crockery-card:nth-child(2) { animation-delay: 0.2s; }
+        .crockery-card:nth-child(3) { animation-delay: 0.3s; }
+        .crockery-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span>Shahid Catering & Crockery</span>
+            </div>
+            <div class="contact-header">
+                <div class="phone-header">
+                    <span>📞</span>
+                    <span>0332-1734824</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-urdu">ہر دعوت کو بنائیں خاص</div>
+            <div class="hero-english">Make Every Event Special</div>
+            <p class="hero-subtext">
+                شادی، ولیمہ، مہندی اور پارٹیز کے لیے 100% صاف اور چمکدار کرائکری<br>
+                Rent Premium Crockery for Weddings, Walima, Mehndi & Parties
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.querySelector('.contact-section').scrollIntoView({behavior: 'smooth'})">
+                    📋 ابھی کتاب کریں | Book Now
+                </button>
+                <a href="https://wa.me/923321734824?text=السلام علیکم! میں شاہد کیٹرنگ اور کرائکری رینٹل سے رابطہ کرنا چاہتا ہوں۔" target="_blank" rel="noopener" class="btn btn-secondary">
+                    💬 WhatsApp پر رابطہ کریں
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CROCKERY SECTION ===== -->
+    <section class="crockery-section">
+        <div class="container">
+            <h2 class="section-title">ہماری کرائکری | Our Crockery</h2>
+            <div class="crockery-grid">
+                <div class="crockery-card">
+                    <span class="crockery-icon">🍽️</span>
+                    <h3>پلیٹس اور ڈشز | Plates & Dishes</h3>
+                    <p>مختلف سائزز میں فائن ڈائننگ پلیٹس | Available in Various Sizes</p>
+                </div>
+                <div class="crockery-card">
+                    <span class="crockery-icon">🥃</span>
+                    <h3>سرونگ ٹریز | Serving Trays</h3>
+                    <p>بڑے اور چھوٹے ٹریز | Large & Small Trays</p>
+                </div>
+                <div class="crockery-card">
+                    <span class="crockery-icon">🍷</span>
+                    <h3>گلاس اور جگ | Glasses & Jugs</h3>
+                    <p>قیمتی اور عام گلاسز | Premium & Standard</p>
+                </div>
+                <div class="crockery-card">
+                    <span class="crockery-icon">🥄</span>
+                    <h3>کٹلری سیٹ | Cutlery Set</h3>
+                    <p>مکمل کھانے کا سیٹ | Complete Dining Set</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section class="why-us-section">
+        <div class="container">
+            <h2 class="section-title">ہمیں کیوں منتخب کریں؟ | Why Choose Us?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">✨</span>
+                    <h3>100% صاف اور معقم | Sterilized Crockery</h3>
+                    <p>تمام کرائکری سخت صفائی کے معیار کے ساتھ معقم کی جاتی ہے۔ ہر چیز نئی اور چمکدار رہتی ہے۔</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <h3>منطقی قیمتیں | Affordable Rates</h3>
+                    <p>بہترین معیار پر کوئی پوشیدہ اخراجات نہیں۔ صاف اور شفاف قیمتیں۔</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">🚚</span>
+                    <h3>تیز ہوم ڈیلیوری | Fast Delivery</h3>
+                    <p>D.I. خان میں تمام جگہوں پر تیز اور قابل اعتماد ڈیلیوری سروس۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">ہمیں رابطہ کریں | Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📞 فون | Phone</h4>
+                    <p>
+                        <a href="tel:+923321734824">0332-1734824</a>
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <h4>📍 پتہ | Address</h4>
+                    <p>Commissionary Bazar, D.I. Khan, Pakistan</p>
+                </div>
+                <div class="contact-item">
+                    <h4>💬 WhatsApp</h4>
+                    <a href="https://wa.me/923321734824?text=السلام علیکم! میں شاہد کیٹرنگ اور کرائکری رینٹل سے رابطہ کرنا چاہتا ہوں۔" target="_blank" rel="noopener" class="whatsapp-link">
+                        WhatsApp پر رابطہ کریں
+                    </a>
+                </div>
+            </div>
+            <div style="margin-top: 3rem; text-align: center;">
+                <button class="btn btn-primary" onclick="document.location.href='https://wa.me/923321734824?text=السلام علیکم! میں شاہد کیٹرنگ اور کرائکری رینٹل سے رابطہ کرنا چاہتا ہوں۔'" style="background: white; color: #25D366;">
+                    💬 ابھی WhatsApp کریں | Message on WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2026 Shahid Catering & Crockery Rental Service | D.I. Khan, Pakistan</p>
+        <p>For premium events and celebrations ✨ | بہترین تقریبات کے لیے</p>
+    </footer>
+</body>
+</html>
