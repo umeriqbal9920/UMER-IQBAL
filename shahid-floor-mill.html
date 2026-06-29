@@ -362,6 +362,54 @@
             color: var(--wheat);
         }
 
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--wheat);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stars {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-english {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: normal;
+        }
+
         /* Floating WhatsApp Button */
         .whatsapp-float {
             position: fixed;
@@ -633,6 +681,41 @@
                 صرف صاف ستھرا، تاز़ہ آٹا۔
             </div>
             <p>No Compromise on Quality • Pure • Fresh • Healthy</p>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="alt">
+        <h2>ہمارے صارفین کیا <span>کہتے</span> ہیں</h2>
+        <p class="section-subtitle">What Our Customers Say</p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "شاہد فلور مل کا آٹا واقعی بہت اچھا ہے۔ روٹی بہت نرم آتی ہے اور ذائقہ بھی شاندار ہے۔ ہم اب صرف یہی آٹا استعمال کرتے ہیں۔"
+                </p>
+                <p class="testimonial-author">— فاطمہ علی، D.I. خان</p>
+                <p class="testimonial-english">"The flour is really fresh and pure. My family loves the taste. Highly recommend!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "پتھر والی چکی سے پیسا ہوا آٹا بالکل فرق کا ہے۔ صحت کے لیے بہتر ہے۔ شاہد فلور مل تسلیم ہے۔"
+                </p>
+                <p class="testimonial-author">— احمد حسن، ڈی۔آئی۔ خان</p>
+                <p class="testimonial-english">"Stone-ground flour makes a real difference. Worth every penny!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "ڈیلیوری بہت تیزی سے آ جاتی ہے اور آٹا ہمیشہ تاز़ہ ہوتا ہے۔ کوئی ملاوٹ نہیں محسوس ہوتی۔ شکریہ!"
+                </p>
+                <p class="testimonial-author">— عائشہ خان، شہر کے اندر</p>
+                <p class="testimonial-english">"Fast delivery, fresh flour, and honest business. Perfect!"</p>
+            </div>
         </div>
     </section>
 
